@@ -125,7 +125,7 @@
   status:
     state: "verifiable"
     last_update: "2025-08-31"
-  oeis: ["N/A"]
+  oeis: ["A399152"]
   formalized:
     state: "yes"
     last_update: "2026-04-20"
@@ -250,10 +250,14 @@
     state: "solved"
     last_update: "2026-10-15"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000033"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/14.lean, erdos_14.parts.i, erdos_14.parts.ii)."
   status:
-    state: "solved"
-    last_update: "2026-10-15"
+    state: "solved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A143824", "possible"]
   formalized:
     state: "yes"
@@ -423,7 +427,7 @@
   status:
     state: "falsifiable"
     last_update: "2025-08-31"
-  oeis: ["A389646"]
+  oeis: ["A389646", "A387954"]
   formalized:
     state: "yes"
     last_update: "2026-02-17"
@@ -1047,10 +1051,14 @@
     state: "proved"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/1f6f15be04f783cf5fabcf7f8477b4d8c03c685c/erdos-58/Proofs/Layer1358.lean#L35"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/58.lean, erdos_58)."
   status:
-    state: "proved"
-    last_update: "2025-08-31"
+    state: "proved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -1918,7 +1926,7 @@
   status:
     state: "disproved (Lean)"
     last_update: "2025-08-31"
-  oeis: ["N/A"]
+  oeis: ["A391431", "A391490"]
   formalized:
     state: "no"
     last_update: "2025-08-31"
@@ -2369,10 +2377,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-130/Research/Basic.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/130.lean, erdos_130)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -3168,10 +3180,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/cadamcat/hindman-sums-products-lean4/blob/3064cac5f9133a968482886ab1c7a1d69c16207f/audit/Erdos172.lean#L18"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/172.lean, erdos_172)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -3330,10 +3346,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/cadamcat/hypercube-ramsey-lean4/blob/ad206e1bf8240c28b538dfe72f10364cbc1591da/HypercubeRamsey/Main.lean#L14"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/181.lean, erdos_181)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["possible"]
   formalized:
     state: "yes"
@@ -3620,10 +3640,14 @@
     state: "disproved"
     last_update: "2026-10-20"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/lkruer/conjectures/blob/8ede860e8fc90a300207a2c17e8aefe6167b3086/problems/erdos-196/lean/Erdos196.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/196.lean, erdos_196)."
   status:
-    state: "disproved"
-    last_update: "2026-10-20"
+    state: "disproved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -4690,10 +4714,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-254/Research/Basic.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/254.lean, erdos_254)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -4801,10 +4829,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/Hanziwww/erdos260/blob/1f2baf4547f2c2805cdd160611b0b983f43941aa/Erdos260/DeepMind.lean#L92-L132"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/260.lean, erdos_260)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -4931,10 +4963,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-267/Research/Basic.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/267.lean, erdos_267)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -5666,17 +5702,17 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
-    note: >-
-      Lean formalization contribution by Collin Yuanjie Ren (AI-assisted): Watanabe’s
-      47-term
-      semiprime unit-fraction decomposition of 1; not the general rational question.
-      Proof and
-      reproduction:
-      https://github.com/CollinYuanjieRen/awards/blob/c927fdec0e77175f386f41e8fe76197f0303ee18/submissions/jsp-000257-cyr/README.md
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/e1a5e2a3317007f0e31b98bf2e80383187b31238/erdos-306/Solution.lean#L34"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/306.lean, erdos_306). Earlier note: Lean formalization
+      contribution by Collin Yuanjie Ren (AI-assisted): Watanabe’s 47-term semiprime
+      unit-fraction decomposition of 1; not the general rational question. Proof and
+      reproduction: https://github.com/CollinYuanjieRen/awards/blob/c927fdec0e77175f386f41e8fe76197f0303ee18/submissions/jsp-000257-cyr/README.md"
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -6324,7 +6360,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A080200", "A005282"]
+  oeis: ["A080200", "A005282", "A394212"]
   formalized:
     state: "yes"
     last_update: "2025-08-31"
@@ -6336,10 +6372,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos341.lean#L12"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/341.lean, erdos_341)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -6972,7 +7012,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A388851", "A387184", "A389117", "A389148"]
+  oeis: ["A388851", "A387184", "A389117", "A389148", "A387186", "A392333"]
   formalized:
     state: "no"
     last_update: "2025-08-31"
@@ -7338,10 +7378,15 @@
     state: "open"
     last_update: "2025-10-28"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-394/Research/FirstQuestion.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/394.lean, erdos_394.parts.i, erdos_394.parts.ii).
+      Other parts link: https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-394/Research/DenseHierarchyLittleO.lean."
   status:
-    state: "open"
-    last_update: "2025-10-28"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A344005"]
   formalized:
     state: "yes"
@@ -7892,10 +7937,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos424.lean#L6409"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/424.lean, erdos_424)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A005244"]
   formalized:
     state: "yes"
@@ -8020,10 +8069,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Ostmann/Complete.lean#L16"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/431.lean, erdos_431)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -8492,7 +8545,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A034694", "A061026", "A398758"]
+  oeis: ["A034694", "A061026", "A398758", "A402157"]
   formalized:
     state: "yes"
     last_update: "2026-06-07"
@@ -8530,7 +8583,7 @@
   status:
     state: "falsifiable"
     last_update: "2025-08-31"
-  oeis: ["A056604"]
+  oeis: ["A056604", "A400055"]
   formalized:
     state: "yes"
     last_update: "2025-11-21"
@@ -9057,10 +9110,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos486.lean#L20"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/486.lean, erdos_486)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -9115,10 +9172,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-489/F061/Erdos489.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/489.lean, erdos_489)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A005117", "A076259"]
   formalized:
     state: "yes"
@@ -9708,10 +9769,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos520.lean#L24"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/520.lean, erdos_520)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -9727,10 +9792,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-521/Research/LateFourthFinal.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/521.lean, erdos_521)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -9974,7 +10043,7 @@
   status:
     state: "solved (Lean)"
     last_update: "2026-11-28"
-  oeis: ["A387543", "A387698"]
+  oeis: ["A387543", "A387698", "A387699"]
   formalized:
     state: "yes"
     last_update: "2026-09-22"
@@ -10193,10 +10262,14 @@
     state: "proved"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/7caa4144741e10f96cf79d6f7313a0efd9a18b67/erdos-546/Proofs/OriginalStatement546.lean#L33"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/546.lean, erdos_546)."
   status:
-    state: "proved"
-    last_update: "2025-08-31"
+    state: "proved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["possible"]
   formalized:
     state: "yes"
@@ -10209,10 +10282,14 @@
     state: "proved"
     last_update: "2026-09-03"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/zhangjun725/erdos557/blob/c4e0ab13027f8bb50defade11cf8a53c7b8b0ba9/Erdos557/Erdos547.lean#L84"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/547.lean, erdos_547)."
   status:
-    state: "proved"
-    last_update: "2026-09-03"
+    state: "proved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -10384,7 +10461,7 @@
   status:
     state: "decidable"
     last_update: "2025-08-31"
-  oeis: ["A389335"]
+  oeis: ["A389335", "A389334"]
   formalized:
     state: "yes"
     last_update: "2026-10-11"
@@ -11236,10 +11313,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/MendozaLab/erdos-experiments/blob/09f72c57ed2d98906b9cf03bff2091f6fe73807f/proofs/erdos604/Erdos604Proof/ExternalApplication.lean#L17"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/604.lean, erdos_604)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["possible"]
   formalized:
     state: "yes"
@@ -11291,7 +11372,7 @@
   status:
     state: "proved"
     last_update: "2025-08-31"
-  oeis: ["A401948"]
+  oeis: ["A401948", "A401947"]
   formalized:
     state: "no"
     last_update: "2025-08-31"
@@ -12464,10 +12545,14 @@
     state: "open"
     last_update: "2026-04-16"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-11-000002"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/670.lean, erdos_670)."
   status:
-    state: "open"
-    last_update: "2026-04-16"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -12815,10 +12900,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/54f272582dd71321ab9d458663d675edd3d0a463/erdos-689/Solution.lean#L18"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/689.lean, erdos_689)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -13043,10 +13132,14 @@
     state: "falsifiable"
     last_update: "2026-10-26"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-17-000004"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/701.lean, erdos_701)."
   status:
-    state: "falsifiable"
-    last_update: "2026-10-26"
+    state: "falsifiable (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -13130,10 +13223,14 @@
     state: "disproved"
     last_update: "2026-01-27"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos705.lean#L8323"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/705.lean, erdos_705)."
   status:
-    state: "disproved"
-    last_update: "2026-01-27"
+    state: "disproved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -13592,10 +13689,14 @@
     state: "solved"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/03729c9cbb0b602f5a828bb850c85e84c5a6d460/ErdosProblems/Erdos730/FullDensityTheorem.lean#L40"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/730.lean, erdos_730)."
   status:
-    state: "solved"
-    last_update: "2025-08-31"
+    state: "solved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A129515"]
   formalized:
     state: "yes"
@@ -13827,10 +13928,14 @@
     state: "decidable"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000011"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/742.lean, erdos_742)."
   status:
-    state: "decidable"
-    last_update: "2025-08-31"
+    state: "decidable (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -14337,10 +14442,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-769/Research/Solution.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/769.lean, erdos_769)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A014544", "possible"]
   formalized:
     state: "yes"
@@ -14852,10 +14961,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-796/Research/CanonicalTail.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/796.lean, erdos_796)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A401834"]
   formalized:
     state: "yes"
@@ -15233,10 +15346,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://zenodo.org/records/22638810"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/817.lean, erdos_817)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A399720"]
   formalized:
     state: "yes"
@@ -15310,10 +15427,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/cadamcat/totient-fibers-lean4/blob/dfce35707a67fce7362cb2bd95af8b80a0b0373e/Erdos821/Theorem.lean#L18"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/821.lean, erdos_821)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A014197"]
   formalized:
     state: "yes"
@@ -15366,10 +15487,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/cadamcat/equal-divisor-sums-lean4/blob/6280393739de142f3c54160ce7083110ed55f194/Erdos824/Theorem.lean#L17"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/824.lean, erdos_824)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A401252"]
   formalized:
     state: "yes"
@@ -15578,10 +15703,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/ad12db51383ed41ec8b6b54e0ffabfa828773d38/erdos-836/Solution.lean#L33"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/836.lean, erdos_836.parts.i, erdos_836.parts.ii)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -15664,10 +15793,14 @@
     state: "solved"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos841/Core.lean#L16920"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/841.lean, erdos_841)."
   status:
-    state: "solved"
-    last_update: "2025-08-31"
+    state: "solved (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A092487"]
   formalized:
     state: "yes"
@@ -17364,7 +17497,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A387864"]
+  oeis: ["A387864", "A387863"]
   formalized:
     state: "yes"
     last_update: "2025-08-31"
@@ -17731,10 +17864,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/Main.lean#L102"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/952.lean, erdos_952)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -18028,10 +18165,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/PrimeGaps/RatioCorollary.lean#L30"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/968.lean, erdos_968)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A387591"]
   formalized:
     state: "yes"
@@ -18062,10 +18203,14 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean#L13"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/970.lean, erdos_970)."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   oeis: ["A048669"]
   formalized:
     state: "yes"
@@ -19282,10 +19427,14 @@
     state: "open"
     last_update: "2025-12-12"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000006"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1033.lean, erdos_1033)."
   status:
-    state: "open"
-    last_update: "2025-12-12"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-10-20"
@@ -19433,10 +19582,14 @@
     state: "falsifiable"
     last_update: "2025-09-15"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/wcook04/plectis-erdos-lean/blob/587c48f213106c20ba2cdf3d585700c1394fc44f/verification/FC1041HausdorffCounterexample/lean/ErdosProblems/Erdos1041/Counterexample/HausdorffLength.lean#L449-L454"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1041.lean, erdos_1041)."
   status:
-    state: "falsifiable"
-    last_update: "2025-09-15"
+    state: "falsifiable (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2025-11-26"
@@ -19678,10 +19831,15 @@
     state: "open"
     last_update: "2025-09-28"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/0917cd01090b52088aa82b09c8c84689047b8171/erdos-1054/Solution.lean#L97"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1054.lean, erdos_1054.parts.i, erdos_1054.parts.ii,
+      erdos_1054.parts.iii)."
   status:
-    state: "open"
-    last_update: "2025-09-28"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2025-11-25"
@@ -20623,10 +20781,14 @@
     state: "proved"
     last_update: "2026-02-01"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1105/Solution.lean#L72"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1105.lean, erdos_1105.parts.i, erdos_1105.parts.ii)."
   status:
-    state: "proved"
-    last_update: "2026-02-01"
+    state: "proved (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-01-18"
@@ -21270,10 +21432,14 @@
     state: "open"
     last_update: "2026-01-23"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-24-000011"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1139.lean, erdos_1139)."
   status:
-    state: "open"
-    last_update: "2026-01-23"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-01-28"
@@ -21483,10 +21649,14 @@
     state: "open"
     last_update: "2026-01-23"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Analysis/Littlewood/Main.lean#L187"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1150.lean, erdos_1150)."
   status:
-    state: "open"
-    last_update: "2026-01-23"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-02-06"
@@ -22067,10 +22237,15 @@
     state: "open"
     last_update: "2026-03-07"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000021"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1182.lean, erdos_1182.parts.i, erdos_1182.parts.ii,
+      erdos_1182.parts.iii)."
   status:
-    state: "open"
-    last_update: "2026-03-07"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-11-03"
@@ -22183,10 +22358,14 @@
     state: "open"
     last_update: "2026-04-04"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-1188/Research/SparseAsymptotic.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1188.lean, erdos_1188)."
   status:
-    state: "open"
-    last_update: "2026-04-04"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-08-07"
@@ -22628,10 +22807,14 @@
     state: "open"
     last_update: "2026-04-04"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-11-29"
+    url: "https://github.com/crabsatellite/erdos-1212-visible-lattice-path/blob/400001f0847afe36a26c588d34445210dbdc116e/kernel/Erdos1212Kernel/AlgebraicCorridorKernelAudit.lean"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/1212.lean, erdos_1212)."
   status:
-    state: "open"
-    last_update: "2026-04-04"
+    state: "open (Lean)"
+    last_update: "2026-11-29"
   formalized:
     state: "yes"
     last_update: "2026-06-24"
@@ -22786,7 +22969,13 @@
     state: "open"
     last_update: "2026-09-12"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-09-26"
+    url: "https://github.com/jbaelaw/erdos1220-lean"
+    note: "Lean 4 / Mathlib proof (commit 9cb81ff, standard axioms) that ZFC does not prove the
+      affirmative answer, via a model with lambda = beth_{c^+} (forcing adapted from
+      Shelah-Stanley 1987, Section 3); registered in the Palomar registry as
+      PALOMAR-2026-09-26-000001. Independence is not formalized."
   status:
     state: "open"
     last_update: "2026-09-12"
