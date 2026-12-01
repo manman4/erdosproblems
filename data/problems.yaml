@@ -8367,8 +8367,8 @@
     last_update: "2025-08-31"
   oeis: ["A074738", "A399690", "A399691", "A399697", "A399698"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-11-30"
   tags: ["number theory", "divisors"]
 
 - number: "447"
