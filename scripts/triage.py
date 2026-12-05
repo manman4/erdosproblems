@@ -2,9 +2,12 @@
 r"""Triage the open pull requests and issues, and run the housekeeping checks.
 
 Written for the scheduled maintenance pass (.github/workflows/maintenance.yml)
-and usable locally.  It makes no changes: it reads the repository, the GitHub
-API and a few public sites, and prints a report (optionally also as JSON).
-MAINTENANCE.md explains what each bucket means and what may be done about it.
+and usable locally.  By default it makes no changes: it reads the repository,
+the GitHub API and a few public sites, and prints a report (optionally also as
+JSON), including what it *would* do.  With --apply it also merges the OEIS and
+LEAN-FC buckets (each merge pinned to the triaged commit) and closes LANDED and
+DUPLICATE PRs, and nothing else.  A PR labelled "maintainer-review", or parked
+in MAINTENANCE.md, is never acted on.  MAINTENANCE.md explains the buckets.
 
 Pull requests are sorted from facts a submitter cannot assert -- which fields of
 which entries the merged result changes, whether it merges, whether the result
@@ -14,7 +17,8 @@ formal-conjectures links the same proof -- and never from the description.
   LANDED      merging it would change nothing; main already has it
   DUPLICATE   an older open PR makes the same change
   OEIS        only adds OEIS ids, each backlinking to its problem; merges and validates
-  LEAN-FC     only sets formal_status, to a proof formal-conjectures links
+  LEAN-FC     only sets formal_status, to a proof formal-conjectures links or a
+              registered Palomar entry for that problem and repository
   REVIEW      needs a person: status, prize, tags, comments, code, or an OEIS
               id without a backlink, a Lean link formal-conjectures lacks, ...
   BLOCKED     draft, conflicting, failing validation, or stray files
@@ -22,7 +26,7 @@ formal-conjectures links the same proof -- and never from the description.
 
 Usage:
   python scripts/triage.py [--json FILE] [--repo OWNER/NAME] [--offline]
-                           [--fc PATH]
+                           [--fc PATH] [--apply]
 
 Requires `gh` (authenticated) and git >= 2.38.  --offline skips the OEIS,
 erdosproblems.com and formal-conjectures lookups.  --fc points at an existing
@@ -144,6 +148,44 @@ def fetch_fc(dest):
     return code == 0
 
 
+PALOMAR_ID = re.compile(r"PALOMAR-\d{4}-\d\d-\d\d-\d{6}")
+PALOMAR_DATA = "https://data.palomar-registry.org"
+
+
+def palomar_check(number, fs, cache, offline):
+    """Whether the new formal_status of problem `number` is backed by a
+    registered Palomar entry: one named in its url or note, with status
+    'registered', whose title names the problem, and whose source repository
+    is the one the url links (or the url is the entry itself).  Checked at the
+    registry, never from the PR's text.  Returns (ok, note)."""
+    url, note = (fs or {}).get("url", "") or "", (fs or {}).get("note", "") or ""
+    ids = sorted(set(PALOMAR_ID.findall(url + " " + note)))
+    if not ids:
+        return False, None
+    if offline:
+        return False, "Palomar %s not checked (offline)" % ", ".join(ids)
+    for pid in ids:
+        if pid not in cache:
+            code, text = http_get("%s/versions/%s.json" % (PALOMAR_DATA, pid))
+            entry, repo = None, None
+            try:
+                entry = json.loads(text)["entries"][-1] if code == 200 else None
+                if entry:
+                    c2, t2 = http_get("%s/%s" % (PALOMAR_DATA, entry["path"]))
+                    repo = (json.loads(t2).get("source") or {}).get("repository") if c2 == 200 else None
+            except (ValueError, KeyError, IndexError, TypeError):
+                entry = None
+            cache[pid] = (entry, repo)
+        entry, repo = cache[pid]
+        if not entry or entry.get("status") != "registered":
+            continue
+        if not re.search(r"(?<!\d)%s(?!\d)" % number, entry.get("title", "")):
+            continue
+        if pid in url or (repo and repo.lower() in url.lower()):
+            return True, "Palomar %s registered" % pid
+    return False, "Palomar %s: not registered, wrong problem, or url does not match" % ", ".join(ids)
+
+
 def same_proof(a, b):
     """Two proof URLs name the same file at the same commit (line anchors aside)."""
     strip = lambda u: u.split("#", 1)[0].rstrip("/")
@@ -230,8 +272,8 @@ def oeis_ids(v):
 def triage_prs(repo, main_text, main_db, fc, offline, held):
     prs = gh_json(["pr", "list", "--repo", repo, "--state", "open", "--limit", "200",
                    "--json", "number,title,author,isDraft,mergeable,files,createdAt,"
-                             "updatedAt,statusCheckRollup"]) or []
-    oeis_cache, page_cache, seen = {}, {}, {}
+                             "updatedAt,statusCheckRollup,headRefOid,labels"]) or []
+    oeis_cache, page_cache, palomar_cache, seen = {}, {}, {}, {}
     out = []
     for p in sorted(prs, key=lambda p: p["number"]):
         n = p["number"]
@@ -242,7 +284,8 @@ def triage_prs(repo, main_text, main_db, fc, offline, held):
         stray = [f for f in files if f != DATA] if DATA in files else []
         r = {"number": n, "title": p["title"], "author": (p.get("author") or {}).get("login", ""),
              "created": p["createdAt"][:10], "updated": p["updatedAt"][:10],
-             "files": files, "notes": []}
+             "head": p.get("headRefOid", ""), "files": files, "notes": []}
+        labels = {l["name"].lower() for l in p.get("labels") or []}
         code, tree = sh(["git", "merge-tree", "--write-tree", "HEAD", ref])
         conflict = code != 0
         tree = tree.split("\n", 1)[0].strip()
@@ -289,17 +332,25 @@ def triage_prs(repo, main_text, main_db, fc, offline, held):
         if fields == {"formal_status"} and data_only:
             lean_ok = True
             for k, ch in changes.items():
-                url = (ch["formal_status"][1] or {}).get("url", "")
+                fs = ch["formal_status"][1] or {}
+                url = fs.get("url", "")
                 rec = fc.get(k)
+                if rec and rec["urls"] and rec["complete"] and any(
+                        same_proof(url, u) for u in rec["urls"]):
+                    continue                                   # formal-conjectures links it
+                ok, pnote = palomar_check(k, fs, palomar_cache, offline)
+                if ok:
+                    r["notes"].append("%s: %s" % (k, pnote))
+                    continue                                   # a registered Palomar entry
+                lean_ok = False
                 if not rec or not rec["urls"]:
-                    lean_ok = False
                     r["notes"].append("%s: formal-conjectures links no proof" % k)
                 elif not rec["complete"]:
-                    lean_ok = False
                     r["notes"].append("%s: formal-conjectures links only some main theorems" % k)
-                elif not any(same_proof(url, u) for u in rec["urls"]):
-                    lean_ok = False
+                else:
                     r["notes"].append("%s: PR url differs from formal-conjectures' link" % k)
+                if pnote:
+                    r["notes"].append("%s: %s" % (k, pnote))
         if "informal_status" in fields and not offline:
             for k, ch in changes.items():
                 if "informal_status" in ch:
@@ -321,6 +372,9 @@ def triage_prs(repo, main_text, main_db, fc, offline, held):
             kind = "LANDED"
         elif n in held:
             kind = "HELD"
+        elif HOLD_LABEL in labels:
+            kind = "HELD"
+            r["notes"].append("labelled '%s'" % HOLD_LABEL)
         elif dup_of is not None:
             kind = "DUPLICATE"
             r["notes"].append("same change as #%d" % dup_of)
@@ -351,7 +405,7 @@ def triage_prs(repo, main_text, main_db, fc, offline, held):
 
 # ------------------------------------------------------------- issue triage
 
-PROB = re.compile(r"(?:\b[Pp]roblems?\s*#?|Erd(?:ő|o)s\s+(?:[Pp]roblem\s*)?#?|^#)(\d{1,4})\b")
+PROB = re.compile(r"(?:\b[Pp]roblems?\s*#?|Erd(?:ő|o)s\s+(?:[Pp]roblem\s*)?#?|^#|^(?=\d{1,4}:))(\d{1,4})\b")
 
 
 def triage_issues(repo, main_db, held):
@@ -431,7 +485,7 @@ MEANING = {
     "LANDED": "merging changes nothing; close as superseded",
     "DUPLICATE": "an older open PR makes the same change",
     "OEIS": "OEIS ids only, each backlinks to its problem; merges and validates",
-    "LEAN-FC": "formal_status only, matching formal-conjectures' proof link",
+    "LEAN-FC": "formal_status only, linked by formal-conjectures or a registered Palomar entry",
     "REVIEW": "needs a person",
     "BLOCKED": "draft, conflict, failing validation/CI, or stray files",
     "HELD": "parked in MAINTENANCE.md",
@@ -489,13 +543,84 @@ def report(prs, issues, hk):
     return "\n".join(w)
 
 
+# ----------------------------------------------------------- applying the pass
+
+HOLD_LABEL = "maintainer-review"      # a PR with this label is never acted on
+ACTIONS = {"OEIS", "LEAN-FC", "LANDED", "DUPLICATE"}
+WHY = {
+    "OEIS": "it only adds OEIS ids, each new OEIS entry links back to its problem, it merges "
+            "cleanly, and the merged data passes `validate.py`",
+    "LEAN-FC": "it only sets `formal_status`, to a proof that formal-conjectures links (or that "
+               "is registered on Palomar for this problem and repository), it merges cleanly, "
+               "and the merged data passes `validate.py`",
+}
+
+
+def plan(prs):
+    """What the pass would do: (verb, pr) for every PR in an actionable bucket."""
+    out = []
+    for r in prs:
+        if r["kind"] in ("OEIS", "LEAN-FC"):
+            out.append(("merge", r))
+        elif r["kind"] in ("LANDED", "DUPLICATE"):
+            out.append(("close", r))
+    return out
+
+
+def apply_plan(repo, steps, apply):
+    """Carry out (or, without apply, describe) the plan.  Every merge is pinned
+    to the commit that was triaged, so a push after triage makes it fail."""
+    lines, merged = [], 0
+    for verb, r in steps:
+        n = r["number"]
+        if verb == "merge":
+            what = "merge #%d (%s) at %s" % (n, r["kind"], r["head"][:8])
+            if not apply:
+                lines.append("would " + what)
+                continue
+            code, _ = sh(["gh", "pr", "merge", str(n), "--repo", repo, "--merge",
+                          "--match-head-commit", r["head"]])
+            if code:
+                lines.append("FAILED to " + what + " (changed since triage, or no longer mergeable)")
+                continue
+            merged += 1
+            lines.append("merged #%d (%s)" % (n, r["kind"]))
+            sh(["gh", "pr", "comment", str(n), "--repo", repo, "--body",
+                "Merged automatically by the scheduled maintenance pass: %s. "
+                "See MAINTENANCE.md in the repository for what the pass may do." % WHY[r["kind"]]])
+        else:
+            dup = next((x for x in r["notes"] if x.startswith("same change as #")), None)
+            reason = ("it makes the same change as an earlier open pull request (%s)" % dup[15:]
+                      if dup else "merging it would no longer change anything on main")
+            if not apply:
+                lines.append("would close #%d (%s)" % (n, r["kind"]))
+                continue
+            code, _ = sh(["gh", "pr", "close", str(n), "--repo", repo, "--comment",
+                          "Closed automatically by the scheduled maintenance pass: %s. "
+                          "Thanks for the contribution; reopen if this is wrong." % reason])
+            lines.append(("closed #%d (%s)" % (n, r["kind"])) if not code
+                         else "FAILED to close #%d" % n)
+    return lines, merged
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", metavar="FILE")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--fc", metavar="PATH")
+    ap.add_argument("--apply", action="store_true",
+                    help="merge OEIS and LEAN-FC PRs and close LANDED and DUPLICATE ones; "
+                         "without it the report only says what it would do")
     a = ap.parse_args(argv)
+    if a.apply:
+        if a.offline:
+            ap.error("--apply needs the online checks")
+        sh(["git", "fetch", "-q", "origin", "main"])
+        _, head = sh(["git", "rev-parse", "HEAD"])
+        _, tip = sh(["git", "rev-parse", "FETCH_HEAD"])
+        if head.strip() != tip.strip():
+            ap.error("--apply must run on a checkout of the current origin/main")
 
     main_text = (ROOT / DATA).read_text(encoding="utf-8")
     main_db = load(main_text)
@@ -512,11 +637,19 @@ def main(argv=None):
     prs = triage_prs(a.repo, main_text, main_db, fc, a.offline, held)
     issues = triage_issues(a.repo, main_db, held)
     hk = housekeeping(main_db, fc)
-    print(report(prs, issues, hk))
+    # never act while main itself fails validation
+    steps = plan(prs) if hk["validate"]["ok"] else []
+    actions, merged = apply_plan(a.repo, steps, a.apply)
+    head = ["=" * 78, "ACTIONS (%s)" % ("applied" if a.apply else "dry run: nothing was changed"),
+            "=" * 78]
+    if not hk["validate"]["ok"]:
+        head.append("  none: main does not validate")
+    head.extend("  " + x for x in actions or ["(none)"])
+    print("\n".join(head) + "\n\n" + report(prs, issues, hk))
     if a.json:
-        Path(a.json).write_text(json.dumps({"prs": prs, "issues": issues,
-                                            "housekeeping": hk}, indent=1, default=str),
-                                encoding="utf-8")
+        Path(a.json).write_text(json.dumps({"prs": prs, "issues": issues, "housekeeping": hk,
+                                            "actions": actions, "merged": merged},
+                                           indent=1, default=str), encoding="utf-8")
     return 0 if hk["validate"]["ok"] else 1
 
 
