@@ -2145,7 +2145,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["possible"]
+  oeis: ["A402698", "possible"]
   formalized:
     state: "no"
     last_update: "2025-08-31"
@@ -2781,7 +2781,7 @@
   status:
     state: "proved (Lean)"
     last_update: "2026-03-31"
-  oeis: ["possible"]
+  oeis: ["A403216"]
   formalized:
     state: "yes"
     last_update: "2026-08-03"
@@ -2799,7 +2799,7 @@
   status:
     state: "falsifiable"
     last_update: "2026-10-26"
-  oeis: ["possible"]
+  oeis: ["A403257"]
   formalized:
     state: "yes"
     last_update: "2026-10-10"
@@ -2951,7 +2951,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["possible"]
+  oeis: ["A403258"]
   formalized:
     state: "yes"
     last_update: "2026-09-09"
@@ -3915,10 +3915,14 @@
     state: "proved"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-12-09"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000062"
+    note: "Linked via formal_proof annotations in google-deepmind/formal-conjectures
+      (FormalConjectures/ErdosProblems/210.lean, erdos_210.parts.i, erdos_210.parts.ii)."
   status:
-    state: "proved"
-    last_update: "2025-08-31"
+    state: "proved (Lean)"
+    last_update: "2026-12-09"
   oeis: ["A003034"]
   formalized:
     state: "yes"
@@ -5410,10 +5414,15 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-12-06"
+    url: "https://github.com/lfsong-google/formal-conjectures/blob/ff33e501bb78a90ae4703e22e052f8bb38e10146/FormalConjectures/ErdosProblems/289.lean#L9514"
+    note: "Linked as the formal proof of erdos_289 in google-deepmind/formal-conjectures
+      (#6781). Not yet digested by a human reader, so the informal status remains
+      open."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-12-06"
   oeis: ["N/A"]
   formalized:
     state: "yes"
@@ -6145,7 +6154,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A384927", "A398582"]
+  oeis: ["A384927", "A398582", "A398691"]
   formalized:
     state: "no"
     last_update: "2025-08-31"
@@ -7529,7 +7538,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A400979", "A400981", "possible"]
+  oeis: ["A400979", "A400980", "A400981", "A400982", "possible"]
   formalized:
     state: "yes"
     last_update: "2026-03-19"
@@ -9905,10 +9914,16 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-12-09"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000027&version=1"
+    note: "Palomar entry PALOMAR-2026-12-09-000027 proves the sharp upper envelope
+      and exact deterministic constant lower envelope for erdos_524 in formal-conjectures
+      (#9925). Not yet digested by a human reader, so the informal status remains
+      open."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-12-09"
   oeis: ["N/A"]
   formalized:
     state: "no"
@@ -11032,7 +11047,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["possible"]
+  oeis: ["A402994", "possible"]
   formalized:
     state: "no"
     last_update: "2025-08-31"
@@ -11549,7 +11564,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["possible"]
+  oeis: ["A400809", "A400627"]
   formalized:
     state: "yes"
     last_update: "2026-10-12"
@@ -12071,7 +12086,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["possible"]
+  oeis: ["A400041", "possible"]
   formalized:
     state: "yes"
     last_update: "2026-10-10"
@@ -12319,10 +12334,15 @@
     state: "open"
     last_update: "2025-08-31"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-12-06"
+    url: "https://github.com/AlperTheKing/formal-conjectures/blob/4aaaf544b6ed0ef22580787a8d8a19e85dc49556/FormalConjectures/ErdosProblems/655.lean"
+    note: "Linked as the formal proof of erdos_655 in google-deepmind/formal-conjectures
+      (#4190): a disproof of the literal statement via the regular n-gon. The general-position
+      variant remains open; informal status left as open."
   status:
-    state: "open"
-    last_update: "2025-08-31"
+    state: "open (Lean)"
+    last_update: "2026-12-06"
   oeis: ["possible"]
   formalized:
     state: "yes"
@@ -13183,7 +13203,7 @@
   status:
     state: "open"
     last_update: "2025-08-31"
-  oeis: ["A091963", "possible"]
+  oeis: ["A091963", "A402267", "possible"]
   formalized:
     state: "yes"
     last_update: "2026-06-24"
@@ -16376,7 +16396,7 @@
   status:
     state: "disproved (Lean)"
     last_update: "2026-04-07"
-  oeis: ["in progress"]
+  oeis: ["A403276"]
   formalized:
     state: "yes"
     last_update: "2026-08-04"
@@ -18774,10 +18794,15 @@
     state: "open"
     last_update: "2025-09-07"
   formal_status:
-    state: "unformalized"
+    state: "Lean"
+    last_update: "2026-12-09"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000007&version=1"
+    note: "Palomar entry PALOMAR-2026-12-09-000007 proves the negation of erdos_995
+      in formal-conjectures (#9822). Not yet digested by a human reader, so the informal
+      status remains open."
   status:
-    state: "open"
-    last_update: "2025-09-07"
+    state: "open (Lean)"
+    last_update: "2026-12-09"
   formalized:
     state: "yes"
     last_update: "2026-09-27"
@@ -22341,7 +22366,7 @@
   forum:
     posts: 4
     proof_claims: 2
-  oeis: ["possible"]
+  oeis: ["A403237", "A403238"]
   tags: ["graph theory", "ramsey theory"]
 
 - number: "1183"
@@ -23069,8 +23094,8 @@
     state: "open (Lean)"
     last_update: "2026-09-26"
   formalized:
-    state: "no"
-    last_update: "2026-09-12"
+    state: "yes"
+    last_update: "2026-12-09"
   forum:
     proof_claims: 1
   oeis: ["N/A"]
