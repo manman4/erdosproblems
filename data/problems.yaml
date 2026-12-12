@@ -1128,8 +1128,8 @@
     last_update: "2025-08-31"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   tags: ["graph theory"]
 
 - number: "63"
@@ -3105,8 +3105,8 @@
     last_update: "2025-09-28"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 1
   tags: ["graph theory"]
@@ -5509,8 +5509,8 @@
     last_update: "2026-10-16"
   oeis: ["A400352"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 5
   comments: "ambiguous statement"
@@ -6156,8 +6156,8 @@
     last_update: "2025-08-31"
   oeis: ["A384927", "A398582", "A398691"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 11
     proof_claims: 3
@@ -7612,8 +7612,8 @@
     last_update: "2025-08-31"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 7
   tags: ["number theory", "factorials"]
@@ -7749,8 +7749,8 @@
     last_update: "2025-08-31"
   oeis: ["A383044", "possible"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 6
     proof_claims: 1
@@ -8145,8 +8145,8 @@
     last_update: "2025-08-31"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 1
   tags: ["number theory"]
@@ -8511,8 +8511,8 @@
     last_update: "2025-08-31"
   oeis: ["A386620"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 6
   tags: ["number theory"]
@@ -8677,8 +8677,8 @@
     last_update: "2025-08-31"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 22
   comments: "ambiguous statement"
@@ -8824,8 +8824,8 @@
     last_update: "2025-08-31"
   oeis: ["A167485", "A387502", "A387503"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 1
   tags: ["number theory", "divisors"]
@@ -8881,8 +8881,8 @@
     last_update: "2025-08-31"
   oeis: ["possible"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 2
   tags: ["number theory"]
@@ -10565,8 +10565,8 @@
     last_update: "2025-08-31"
   oeis: ["possible"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   tags: ["graph theory", "ramsey theory"]
 
 - number: "559"
@@ -10868,8 +10868,8 @@
     last_update: "2025-08-31"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 2
   tags: ["graph theory", "turan number"]
@@ -10886,8 +10886,8 @@
     last_update: "2025-08-31"
   oeis: ["A402951"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   tags: ["graph theory", "turan number"]
 
 - number: "577"
@@ -11049,8 +11049,8 @@
     last_update: "2025-08-31"
   oeis: ["A402994", "possible"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   tags: ["graph theory", "cycles"]
 
 - number: "586"
@@ -14718,8 +14718,8 @@
     last_update: "2025-08-31"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 1
     proof_claims: 2
@@ -22704,8 +22704,8 @@
     state: "open"
     last_update: "2026-04-04"
   formalized:
-    state: "no"
-    last_update: "2026-04-04"
+    state: "yes"
+    last_update: "2026-12-12"
   forum:
     posts: 1
   oeis: ["possible"]
