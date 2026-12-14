@@ -146,8 +146,8 @@
     last_update: "2026-08-24"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-14"
   forum:
     posts: 2
   tags: ["number theory", "covering systems"]
@@ -691,8 +691,8 @@
     last_update: "2026-08-24"
   oeis: ["N/A"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-14"
   forum:
     posts: 2
   tags: ["number theory", "additive combinatorics"]
@@ -2053,8 +2053,8 @@
     last_update: "2025-08-31"
   oeis: ["A403296", "possible"]
   formalized:
-    state: "no"
-    last_update: "2025-08-31"
+    state: "yes"
+    last_update: "2026-12-14"
   forum:
     posts: 1
   tags: ["graph theory", "ramsey theory"]
