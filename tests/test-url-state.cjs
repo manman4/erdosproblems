@@ -18,6 +18,20 @@ function app(search = '') {
     return { context, input };
 }
 
+test('search matches proof sources and notes on split status records', () => {
+    const { context } = app();
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../docs/filters.js'), 'utf8'), context);
+    const row = {
+        number: '42',
+        informal_status: { state: 'proved', note: 'Uses a sieve estimate' },
+        formal_status: { state: 'Lean', url: 'https://github.com/Owner/Proof/blob/abc123/Main.lean' }
+    };
+    const rows = [{ number: '1' }, row];
+    for (const term of ['owner/proof', 'ABC123', 'sieve estimate']) {
+        assert.deepEqual(context.searchProblems(rows, term), [row]);
+    }
+});
+
 test('invalid sort settings fall back to a supported column and direction', () => {
     for (const column of ['"', 'missing', 'number"][' ]) {
         const { context } = app('?sort=' + encodeURIComponent(column) + '&dir=sideways');
@@ -57,4 +71,28 @@ test('large safe page sizes remain supported', () => {
     assert.equal(context.loadStateFromURL().pageSize, 10000);
     input.value = '10000';
     assert.equal(context.getPageSizeFromUI(), 10000);
+});
+
+test('committing a bad or unchanged page size leaves the current page alone', () => {
+    const { context, input } = app();
+    const handlers = {};
+    input.addEventListener = (event, handler) => { handlers[event] = handler; };
+    context.clearTimeout = () => {};
+    let updates = 0;
+    context.updateTable = () => { updates++; };
+    vm.runInContext('currentPage = 4', context);
+    context.initializePaginationListeners();
+
+    for (const value of ['', '0', '2.5', '100']) {
+        input.value = value;
+        handlers.change();
+        assert.equal(vm.runInContext('currentPage', context), 4);
+        assert.equal(input.value, '100');
+        assert.equal(updates, 0);
+    }
+    input.value = '50';
+    handlers.change();
+    assert.equal(vm.runInContext('currentPage', context), 1);
+    assert.equal(vm.runInContext('pageSize', context), 50);
+    assert.equal(updates, 1);
 });
